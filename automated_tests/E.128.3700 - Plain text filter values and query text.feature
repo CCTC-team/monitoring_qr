@@ -19,23 +19,23 @@ Feature: E.128.3700 - The system shall show filter values and monitoring query t
     And I click on the button labeled "Disable"
     Then I should see "Disable module?"
     When I click on the button labeled "Disable module"
-    Then I should NOT see "Monitoring QR - v1.2.0"
+    Then I should NOT see "Monitoring QR - v1.2.1"
     When I click on the button labeled "Enable a module"
     And I wait for 2 seconds
     Then I should see "Available Modules"
     And I click on the button labeled "Enable" in the row labeled "Monitoring QR"
     And I wait for 1 second
     And I click on the button labeled "Enable"
-    Then I should see "Monitoring QR - v1.2.0"
+    Then I should see "Monitoring QR - v1.2.1"
  
   Scenario: Enable external module in project
     Given I create a new project named "E.128.3700" by clicking on "New Project" in the menu bar, selecting "Practice / Just for fun" from the dropdown, choosing file "fixtures/cdisc_files/ProjectTypes/NonLongitudinal_NonRepeatingInstruments_noDAGs.xml", and clicking the "Create Project" button
     And I click on the second link labeled "Manage"
     Then I should see "External Modules - Project Module Manager"
-    And I should NOT see "Monitoring QR - v1.2.0"
+    And I should NOT see "Monitoring QR - v1.2.1"
     When I click on the button labeled "Enable a module"
-    And I click on the button labeled "Enable" in the row labeled "Monitoring QR - v1.2.0"
-    Then I should see "Monitoring QR - v1.2.0"
+    And I click on the button labeled "Enable" in the row labeled "Monitoring QR - v1.2.1"
+    Then I should see "Monitoring QR - v1.2.1"
 
     #ACTION: Enable the Data Resolution Workflow
     Given I click on the link labeled "Setup"
@@ -83,7 +83,7 @@ Feature: E.128.3700 - The system shall show filter values and monitoring query t
     And I enter "5" into the input field labeled "Id of monitoring status field meaning 'Verification in progress'"
     And I select "Always whenever any field is updated" on the dropdown field labeled "A form's monitoring status is automatically set to 'Requires verification due to data change'"
     Then I click on the button labeled "Save"
-    And I should see "Monitoring QR - v1.2.0"
+    And I should see "Monitoring QR - v1.2.1"
     And I logout
 
     Given I login to REDCap with the user "Test_User4"
@@ -168,5 +168,5 @@ Feature: E.128.3700 - The system shall show filter values and monitoring query t
     And I click on the button labeled "Disable"
     Then I should see "Disable module?"
     When I click on the button labeled "Disable module"
-    Then I should NOT see "Monitoring QR - v1.2.0"
+    Then I should NOT see "Monitoring QR - v1.2.1"
     And I logout
