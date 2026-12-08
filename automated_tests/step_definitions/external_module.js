@@ -204,3 +204,32 @@ Given("I reset the Monitoring QR filters", () => {
     cy.contains('button.clear-button', 'reset').then(($button) => $button[0].click())
     cy.location('search').should('not.include', 'defaulttimefilter=')
 })
+
+
+/**
+ * @module MonitoringQR
+ * @author Mintoo Xavier <min2xavier@gmail.com>
+ * @example I open the record from the Resolve Issues row for the field "data_types_monstat"
+ * @param {string} field - variable name of the field the query is on (e.g. the monitoring status field)
+ * @description On Data Quality > Resolve Issues, clicks the record link of the query on the given field.
+ * The link opens the data entry form with &fldfocus=<field>, which makes REDCap focus that field after 500 ms.
+ */
+Given('I open the record from the Resolve Issues row for the field {string}', (field) => {
+    cy.get(`#table-dq_resolution_table a[href*="fldfocus=${field}"]`).first().click()
+    cy.location('pathname').should('include', 'DataEntry/index.php')
+    cy.location('search').should('include', `fldfocus=${field}`)
+})
+
+
+/**
+ * @module MonitoringQR
+ * @author Mintoo Xavier <min2xavier@gmail.com>
+ * @example I should NOT see the floating Data Resolution save button
+ * @description Waits until REDCap has focused the field named in &fldfocus (500 ms after the page loads),
+ * then verifies the floating "Save and then open Data Resolution Pop-up" button (#tooltipDRWsave) is not shown
+ */
+Given('I should NOT see the floating Data Resolution save button', () => {
+    cy.document().its('readyState').should('eq', 'complete')
+    cy.wait(1500)
+    cy.get('#tooltipDRWsave').should('not.be.visible')
+})
