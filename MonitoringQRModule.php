@@ -1522,6 +1522,7 @@ function respondToQuery(ajaxPath, queryContent, field, pid, instance, event_id, 
 
         echo "<script type='text/javascript'>
 hideMonitoringStatusField($safeMonitorField);
+suppressDrwSaveTooltip($safeMonitorField);
 </script>";
 
         //bomb out here though unless some fields have been returned

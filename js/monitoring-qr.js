@@ -113,6 +113,18 @@ function hideMonitoringStatusField(monitorField) {
     document.querySelector('#' + monitorField + '-tr').classList.add('@HIDDEN');
 }
 
+// Stops REDCap's floating "Save and then open Data Resolution Pop-up" button (#tooltipDRWsave)
+// from appearing for the hidden monitoring status field.
+// Resolve Issues links carry &fldfocus=<form>_monstat, so core focuses the hidden input after 500 ms;
+// core's row-highlight handler then shows the button positioned on a hidden element (top-left, over the logo),
+// and the button would open the query popup that this module otherwise keeps away from Resolve Issues.
+// Deferred with setTimeout so it runs after core's handler whatever the binding order.
+function suppressDrwSaveTooltip(monitorField) {
+    $('#' + monitorField + '-tr').find(':input, a').on('click focus select', function () {
+        setTimeout(function () { $('#tooltipDRWsave').hide(); }, 0);
+    });
+}
+
 // Hides the cancel button row when it's not applicable to the role logged in
 function hideCancelButtonRow() {
     let cancelButtonRow = document.querySelector('[value=\'-- Cancel --\']');
