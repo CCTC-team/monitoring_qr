@@ -37,7 +37,7 @@ This module enables monitors to:
 ### File Structure
 
 ```
-monitoring_qr_v1.2.1/
+monitoring_qr_v1.2.2/
 ├── config.json              # Module configuration and settings schema (includes auth-ajax-actions)
 ├── MonitoringQRModule.php   # Main module class extending AbstractExternalModule
 ├── Utility.php              # Date/time utilities and helper functions
